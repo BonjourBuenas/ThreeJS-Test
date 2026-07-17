@@ -2,6 +2,7 @@ import * as THREE from 'three'
 
 import { InputManager } from './input/InputManager'
 import { Player } from './entities/Player'
+import { Sign } from './entities/Sign'
 
 export class Game {
 
@@ -28,6 +29,13 @@ export class Game {
         this.createGround()
 
         this.player = new Player(this.scene)
+        this.sign = new Sign(
+            this.scene,
+            new THREE.Vector3(10, 1, 5),
+            "Welcome to the village!"
+        );
+
+        this.interactables = [this.sign]
 
         this.camera = new THREE.PerspectiveCamera(
         75,
@@ -83,9 +91,21 @@ export class Game {
 
         const delta = this.clock.getDelta()
 
+        for (const object of this.interactables) {
+            if (object.canInteract(this.player)) {
+                showPrompt("Press E");
+
+                if (this.input.keys["KeyE"]) {
+                    object.interact(this.player);
+                }
+            }
+        }
+
         this.player.update(delta,this.input)
 
         this.renderer.render(this.scene,this.camera)
+
+        
 
     }
 
