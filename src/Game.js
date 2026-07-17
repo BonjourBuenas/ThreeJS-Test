@@ -10,14 +10,7 @@ export class Game {
         this.scene = new THREE.Scene()
         this.scene.background = new THREE.Color(0x87ceeb)
 
-        this.camera = new THREE.PerspectiveCamera(
-            75,
-            window.innerWidth / window.innerHeight,
-            0.1,
-            1000
-        )
 
-        this.camera.position.set(0,5,10)
 
         this.renderer = new THREE.WebGLRenderer({
             antialias:true
@@ -35,6 +28,18 @@ export class Game {
         this.createGround()
 
         this.player = new Player(this.scene)
+
+        this.camera = new THREE.PerspectiveCamera(
+        75,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000
+        )
+
+
+        this.player.root.add(this.camera)
+
+        this.camera.position.set(0,5,16)
 
         window.addEventListener('resize',()=>this.onResize())
 
@@ -65,6 +70,7 @@ export class Game {
 
         const ground = new THREE.Mesh(geometry,material)
 
+        ground.position.y = -2
         ground.rotation.x = -Math.PI/2
 
         this.scene.add(ground)
@@ -78,17 +84,6 @@ export class Game {
         const delta = this.clock.getDelta()
 
         this.player.update(delta,this.input)
-
-        this.camera.position.lerp(
-            new THREE.Vector3(
-                this.player.mesh.position.x,
-                5,
-                this.player.mesh.position.z+8
-            ),
-            0.1
-        )
-
-        this.camera.lookAt(this.player.mesh.position)
 
         this.renderer.render(this.scene,this.camera)
 
