@@ -23,6 +23,6 @@ export class Sign {
     }
 
     interact(player) {
-
+        console.log('Interact!')
     }
 }

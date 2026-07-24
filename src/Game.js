@@ -5,6 +5,8 @@ import { Player } from './entities/Player'
 import { Sign } from './entities/Sign'
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
+
+    
 export class Game {
 
     constructor() {
@@ -108,12 +110,13 @@ loader.load(
     }
 
     showPrompt(text) {
-        pass
+        console.log(text)
     }
 
     hidePrompt() {
-        pass
     }
+
+
 
     animate = () => {
 
@@ -123,7 +126,7 @@ loader.load(
 
         for (const object of this.interactables) {
             if (object.canInteract(this.player.root)) {
-                showPrompt("Press E");
+                this.showPrompt("Press E");
 
                 if (this.input.keys["KeyE"]) {
                     object.interact(this.player);
