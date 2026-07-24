@@ -6,3 +6,27 @@ body{
 canvas{
     display:block;
 }
+
+#promptPanel {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    max-width: 80vw;
+    padding: 20px;
+
+    background: rgba(20, 20, 20, 0.95);
+    border: 2px solid white;
+    border-radius: 10px;
+
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+
+    z-index: 1000;
+}
+
+.hidden {
+    display: none;
+}

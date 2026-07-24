@@ -14,7 +14,8 @@ export class Sign {
     }
 
     isPlayerNearby(playerPosition) {
-        return playerPosition.distanceTo(this.mesh.position) < 5;
+        return this.mesh.position.distanceTo
+        (playerPosition) < 5
     }
 
     canInteract(player) {

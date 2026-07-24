@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { InputManager } from './input/InputManager'
 import { Player } from './entities/Player'
 import { Sign } from './entities/Sign'
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 export class Game {
 
@@ -49,6 +50,27 @@ export class Game {
 
         this.camera.position.set(0,5,16)
 
+        const loader = new GLTFLoader();
+
+loader.load(
+  "src/assets/technimount.glb", // Path to your .glb file
+  (gltf) => {
+    const model = gltf.scene;
+
+    model.position.set(0, 0, 0);
+    model.scale.set(20, 20, 20);
+    model.rotation.y = -Math.PI/4;
+
+    this.scene.add(model);
+  },
+  (xhr) => {
+    console.log(`${(xhr.loaded / xhr.total) * 100}% loaded`);
+  },
+  (error) => {
+    console.error("Failed to load model:", error);
+  }
+);
+
         window.addEventListener('resize',()=>this.onResize())
 
         this.animate()
@@ -85,6 +107,14 @@ export class Game {
 
     }
 
+    showPrompt(text) {
+        pass
+    }
+
+    hidePrompt() {
+        pass
+    }
+
     animate = () => {
 
         requestAnimationFrame(this.animate)
@@ -92,7 +122,7 @@ export class Game {
         const delta = this.clock.getDelta()
 
         for (const object of this.interactables) {
-            if (object.canInteract(this.player)) {
+            if (object.canInteract(this.player.root)) {
                 showPrompt("Press E");
 
                 if (this.input.keys["KeyE"]) {
@@ -118,5 +148,7 @@ export class Game {
         this.renderer.setSize(window.innerWidth,window.innerHeight)
 
     }
+
+
 
 }
